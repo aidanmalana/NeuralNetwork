@@ -1,6 +1,7 @@
 import pygame
 from pygame.math import Vector2
 
+from neuralnetwork.Brain import Brain
 from neuralnetwork.Pendulum import Pendulum
 
 
@@ -9,6 +10,11 @@ def main():
     pygame.init()
     screen = pygame.display.set_mode((1280, 720))
     clock = pygame.Clock()
+
+    # Setup neural network
+    brain = Brain(4, 3, 2)
+
+    # Setup pendulum
     dt = 0
     gravity = Vector2(0, 20)
     pendulum = Pendulum(Vector2(640, 360), 100)
@@ -33,6 +39,8 @@ def main():
         pendulum.updateJoints(x_sign * vel_const, gravity, dt)
         screen.fill("black")
         pendulum.draw(screen)
+
+        brain.draw(screen, 24, len(brain.x), brain.w1, brain.w2, Vector2(0)) 
 
         pygame.display.flip()
         dt = clock.tick(60) / 1000
